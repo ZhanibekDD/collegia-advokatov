@@ -20,5 +20,22 @@ if [[ ! -f "dist/standalone/server.js" ]]; then
   exit 1
 fi
 
+# Plesk serves existing public files directly before forwarding a request to
+# Passenger. Publish Vinext's browser bundle at the document root so CSS,
+# JavaScript, images and PDFs never depend on the Node process for delivery.
+CLIENT_ROOT="dist/standalone/dist/client"
+for public_dir in assets data documents icons images; do
+  if [[ -d "$CLIENT_ROOT/$public_dir" ]]; then
+    rm -rf "$public_dir"
+    cp -a "$CLIENT_ROOT/$public_dir" "$public_dir"
+  fi
+done
+
+for public_file in favicon.svg file.svg globe.svg logo-placeholder.svg window.svg; do
+  if [[ -f "$CLIENT_ROOT/$public_file" ]]; then
+    cp -f "$CLIENT_ROOT/$public_file" "$public_file"
+  fi
+done
+
 mkdir -p tmp
 touch tmp/restart.txt

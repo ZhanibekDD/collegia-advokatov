@@ -5,16 +5,19 @@ import { type FormEvent, useEffect, useMemo, useState } from "react";
 import {
   ArrowDown,
   ArrowRight,
+  Award,
   BadgeCheck,
   Building2,
   CalendarDays,
   CalendarCheck2,
   ExternalLink,
+  Files,
   FileSearch,
   Gavel,
   Landmark,
   Mail,
   MapPin,
+  Megaphone,
   Newspaper,
   Phone,
   Scale,
@@ -23,7 +26,7 @@ import {
   UserRoundSearch,
   UsersRound,
 } from "lucide-react";
-import { AnimatedNumber, CivicMotionStage } from "./components/motion-stage";
+import { AnimatedNumber } from "./components/motion-stage";
 import { DataSourceNotice, PortalFooter, PortalHeader } from "./components/portal-shell";
 import {
   ASSOCIATION,
@@ -39,10 +42,11 @@ import { usePersistentLocale } from "./lib/use-persistent-locale";
 
 const text = {
   ru: {
-    eyebrow: "Официальный список адвокатов области Жетісу",
-    title: "Нужна юридическая помощь?",
-    titleAccent: "Найдите адвоката рядом с вами.",
-    lead: "Введите фамилию или район. Сайт покажет адвокатов, их подразделения и контакты из официального списка.",
+    eyebrow: "Официальный портал адвокатуры области Жетісу",
+    title: "Коллегия адвокатов области Жетісу —",
+    titleAccent: "профессиональное сообщество адвокатов, объединённых принципами законности, независимости и преданности своему делу.",
+    lead: "Официальные сведения, состав коллегии, документы и новости — в одном доступном портале.",
+    principles: ["Законность", "Независимость", "Преданность делу"],
     searchLabel: "Поиск по официальному списку",
     placeholder: "Например: Иванов или Коксу…",
     search: "Найти",
@@ -100,12 +104,22 @@ const text = {
     office: "Телефон приёмной",
     email: "Электронная почта",
     scroll: "Листайте дальше",
+    resourcesEyebrow: "Официальные материалы",
+    resourcesTitle: "Важные разделы коллегии",
+    resourcesLead: "Документы, сведения о повышении квалификации и официальная пресс-служба коллегии.",
+    resources: [
+      ["Сертификаты повышения квалификации", "Публичный архив сертификатов адвокатов коллегии."],
+      ["Документы", "Устав коллегии, зарегистрированные изменения и официальные PDF-файлы."],
+      ["Пресс-секретарь", "Маулен Ержанов: профиль, профессиональная практика и официальная связь."],
+    ],
+    openSection: "Открыть раздел",
   },
   kk: {
     eyebrow: "Жетісу облысы адвокатурасының ресми порталы",
-    title: "Адвокатты табыңыз.",
-    titleAccent: "Жылдам және ресми тізім бойынша.",
-    lead: "Алқаның өзекті құрамы, өңірдің заң консультациялары және тексерілген байланыс деректері — бір жерде.",
+    title: "Жетісу облыстық адвокаттар алқасы —",
+    titleAccent: "заңдылық, тәуелсіздік және өз ісіне адалдық қағидаттарымен біріккен адвокаттардың кәсіби қауымдастығы.",
+    lead: "Ресми мәліметтер, алқа құрамы, құжаттар мен жаңалықтар — бір қолжетімді порталда.",
+    principles: ["Заңдылық", "Тәуелсіздік", "Іске адалдық"],
     searchLabel: "Тізілім бойынша іздеу",
     placeholder: "Тегін немесе ауданын енгізіңіз…",
     search: "Табу",
@@ -163,11 +177,22 @@ const text = {
     office: "Қабылдау телефоны",
     email: "Электрондық пошта",
     scroll: "Төмен қарай",
+    resourcesEyebrow: "Ресми материалдар",
+    resourcesTitle: "Алқаның маңызды бөлімдері",
+    resourcesLead: "Құжаттар, біліктілікті арттыру туралы мәліметтер және алқаның ресми баспасөз қызметі.",
+    resources: [
+      ["Біліктілікті арттыру сертификаттары", "Алқа адвокаттарының сертификаттарының ашық мұрағаты."],
+      ["Құжаттар", "Алқа жарғысы, тіркелген өзгерістер және ресми PDF-файлдар."],
+      ["Баспасөз хатшысы", "Мәулен Ержанов: кәсіби бейіні, заң практикасы және ресми байланыс."],
+    ],
+    openSection: "Бөлімді ашу",
   },
 };
 
 const routeIcons = [UserRoundSearch, Building2, Gavel, FileSearch];
 const routeHrefs = ["/advokaty", "/konsultacii", "/pomosh", RKA_TERRITORIAL_ASSOCIATIONS_URL];
+const resourceIcons = [Award, Files, Megaphone];
+const resourceHrefs = ["/sertifikaty", "/documents", "/press-sekretar"];
 
 function formatNewsDate(value: string | null, locale: "ru" | "kk") {
   if (!value) return "—";
@@ -223,11 +248,14 @@ export default function HomePage() {
       <section className="home-hero home-hero-v2" id="home-top">
         <div className="hero-aurora hero-aurora-one" aria-hidden="true" />
         <div className="hero-aurora hero-aurora-two" aria-hidden="true" />
-        <div className="shell hero-v2-grid">
-          <div className="hero-v2-copy" data-reveal>
+        <div className="shell hero-v2-grid hero-quote-grid">
+          <div className="hero-v2-copy hero-quote-copy" data-reveal>
             <div className="hero-status"><span className="live-dot" />{t.eyebrow}</div>
             <h1>{t.title}<span>{t.titleAccent}</span></h1>
             <p>{t.lead}</p>
+            <div className="hero-principles" aria-label={locale === "ru" ? "Принципы коллегии" : "Алқа қағидаттары"}>
+              {t.principles.map((principle) => <span key={principle}><i aria-hidden="true" />{principle}</span>)}
+            </div>
 
             <form className="hero-search-v2" onSubmit={submitSearch}>
               <div className="hero-search-label"><ShieldCheck />{t.searchLabel}<span>01.09.2026</span></div>
@@ -261,12 +289,8 @@ export default function HomePage() {
             </div>
             <div className="hero-trust"><BadgeCheck />{t.sourceTitle} · {formatDirectoryDate(locale)}</div>
           </div>
-
-          <div data-reveal style={{ "--reveal-delay": "140ms" } as React.CSSProperties}>
-            <CivicMotionStage locale={locale} total={directory?.meta.total} consultations={directory?.meta.consultationCount} />
-          </div>
         </div>
-        <a className="hero-scroll-cue" href="#quick-routes"><span>{t.scroll}</span><ArrowDown /></a>
+        <a className="hero-scroll-cue" href="#official-resources"><span>{t.scroll}</span><ArrowDown /></a>
       </section>
 
       <section className="registry-stats registry-stats-v2" aria-label={locale === "ru" ? "Статистика списка" : "Тізім статистикасы"}>
@@ -277,6 +301,29 @@ export default function HomePage() {
             <div><div className="stat-value"><Landmark /><strong><AnimatedNumber value={directory?.meta.consultationCount} fallback="13" /></strong></div><span>{t.groups}</span></div>
             <div><div className="stat-value"><CalendarCheck2 /><strong>01.09.2026</strong></div><span>{t.updated}</span></div>
             <div><div className="stat-value"><ShieldCheck /><strong>2</strong></div><span>{t.languages}</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section official-resources-section" id="official-resources" aria-labelledby="official-resources-title">
+        <div className="shell">
+          <div className="section-heading resource-heading" data-reveal>
+            <div className="eyebrow"><span />{t.resourcesEyebrow}</div>
+            <h2 id="official-resources-title">{t.resourcesTitle}</h2>
+            <p>{t.resourcesLead}</p>
+          </div>
+          <div className="official-resource-grid">
+            {t.resources.map(([title, description], index) => {
+              const Icon = resourceIcons[index];
+              return (
+                <Link className={`official-resource-card official-resource-card-${index + 1}`} href={resourceHrefs[index]} data-reveal data-tilt style={{ "--reveal-delay": `${index * 90}ms` } as React.CSSProperties} key={title}>
+                  <span className="surface-glow" aria-hidden="true" />
+                  <span className="official-resource-icon"><Icon /></span>
+                  <div><h3>{title}</h3><p>{description}</p></div>
+                  <strong>{t.openSection}</strong>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>

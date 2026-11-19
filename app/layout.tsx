@@ -21,13 +21,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Коллегия адвокатов области Жетісу",
     description: "Актуальный список адвокатов и юридических консультаций области Жетісу.",
+    images: [{ url: "/images/jetisu-justice-hero.webp", width: 1672, height: 941, alt: "Коллегия адвокатов области Жетісу" }],
     locale: "ru_KZ",
     alternateLocale: "kk_KZ",
     type: "website",
   },
   robots: { index: true, follow: true },
+  icons: { icon: "/images/kaoj-emblem-192.png", shortcut: "/images/kaoj-emblem-192.png", apple: "/images/kaoj-emblem-192.png" },
   other: { "codex-preview": "development" },
-  icons: { icon: "/favicon.svg", shortcut: "/favicon.svg", apple: "/favicon.svg" },
 };
 
 export const viewport: Viewport = {

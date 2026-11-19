@@ -151,7 +151,9 @@ export function PortalFooter({ locale }: { locale: Locale }) {
           <Link href="/konsultacii">{locale === "ru" ? "Юридические консультации" : "Заң консультациялары"}</Link>
           <Link href="/novosti">{locale === "ru" ? "Новости и мероприятия" : "Жаңалықтар мен іс-шаралар"}</Link>
           <Link href="/regions">{locale === "ru" ? "О коллегии" : "Алқа туралы"}</Link>
-          <Link href="/regions#documents">{locale === "ru" ? "Устав и документы" : "Жарғы және құжаттар"}</Link>
+          <Link href="/documents">{locale === "ru" ? "Устав и документы" : "Жарғы және құжаттар"}</Link>
+          <Link href="/sertifikaty">{locale === "ru" ? "Сертификаты адвокатов" : "Адвокаттар сертификаттары"}</Link>
+          <Link href="/press-sekretar">{locale === "ru" ? "Пресс-секретарь" : "Баспасөз хатшысы"}</Link>
         </div>
         <div className="footer-column footer-contacts">
           <strong>{locale === "ru" ? "Приёмная коллегии" : "Алқа қабылдауы"}</strong>
@@ -160,7 +162,7 @@ export function PortalFooter({ locale }: { locale: Locale }) {
           <a href={`mailto:${ASSOCIATION.email}`}><Mail />{ASSOCIATION.email}</a>
         </div>
         <div className="footer-domain">
-          <small>{locale === "ru" ? "Будущий адрес сайта" : "Сайттың болашақ мекенжайы"}</small>
+          <small>{locale === "ru" ? "Официальный адрес сайта" : "Сайттың ресми мекенжайы"}</small>
           <strong>{ASSOCIATION.domain}</strong>
           <p>{locale === "ru" ? "Отдельный номер для обращений будет добавлен после согласования." : "Өтініштерге арналған жеке нөмір келісілгеннен кейін қосылады."}</p>
         </div>
