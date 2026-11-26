@@ -61,16 +61,20 @@ export function PortalHeader({
   onLocaleChange: (locale: Locale) => void;
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [logoOpen, setLogoOpen] = useState(false);
   const pathname = usePathname();
 
   useEffect(() => {
-    if (!menuOpen) return;
+    if (!menuOpen && !logoOpen) return;
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMenuOpen(false);
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        setLogoOpen(false);
+      }
     };
     window.addEventListener("keydown", closeOnEscape);
     return () => window.removeEventListener("keydown", closeOnEscape);
-  }, [menuOpen]);
+  }, [menuOpen, logoOpen]);
 
   return (
     <>
@@ -87,9 +91,21 @@ export function PortalHeader({
       </div>
       <header className="site-header">
         <div className="shell header-inner">
-          <Link className="site-brand" href="/" aria-label={ASSOCIATION.name[locale]} onClick={() => setMenuOpen(false)}>
-            <AssociationBrand locale={locale} />
-          </Link>
+          <div className="site-brand">
+            <button
+              className="logo-slot logo-zoom-button"
+              type="button"
+              aria-label={locale === "ru" ? "Увеличить эмблему коллегии" : "Алқа эмблемасын үлкейту"}
+              aria-haspopup="dialog"
+              onClick={() => setLogoOpen(true)}
+            >
+              <ShanyrakMark />
+            </button>
+            <Link className="brand-copy brand-home-link" href="/" aria-label={ASSOCIATION.name[locale]} onClick={() => setMenuOpen(false)}>
+              <strong>{ASSOCIATION.domain}</strong>
+              <small>{ASSOCIATION.name[locale]}</small>
+            </Link>
+          </div>
 
           <nav className={menuOpen ? "main-nav is-open" : "main-nav"} aria-label={locale === "ru" ? "Основная навигация" : "Негізгі навигация"}>
             {nav[locale].map(([label, href]) => {
@@ -114,6 +130,19 @@ export function PortalHeader({
           </div>
         </div>
       </header>
+      {logoOpen && (
+        <div className="logo-viewer" role="presentation" onMouseDown={(event) => {
+          if (event.currentTarget === event.target) setLogoOpen(false);
+        }}>
+          <section className="logo-viewer-panel" role="dialog" aria-modal="true" aria-label={locale === "ru" ? "Эмблема коллегии" : "Алқа эмблемасы"}>
+            <button className="logo-viewer-close" type="button" aria-label={locale === "ru" ? "Закрыть" : "Жабу"} onClick={() => setLogoOpen(false)}>
+              <X />
+            </button>
+            <div className="logo-viewer-emblem"><ShanyrakMark /></div>
+            <strong>{ASSOCIATION.name[locale]}</strong>
+          </section>
+        </div>
+      )}
     </>
   );
 }
