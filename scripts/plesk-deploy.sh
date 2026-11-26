@@ -37,5 +37,7 @@ for public_file in favicon.svg file.svg globe.svg logo-placeholder.svg window.sv
   fi
 done
 
-mkdir -p tmp
-touch tmp/restart.txt
+# Passenger watches the restart marker inside the configured application root
+# (/httpdocs/dist/standalone in Plesk), not the repository/document root.
+mkdir -p dist/standalone/tmp
+touch dist/standalone/tmp/restart.txt
