@@ -11,7 +11,7 @@ export function ShanyrakMark({ className = "" }: { className?: string }) {
         display: "block",
         width: "100%",
         height: "100%",
-        borderRadius: "18%",
+        borderRadius: "50%",
         backgroundColor: "#ffffff",
         backgroundImage: `url(${JETISU_EMBLEM_URL})`,
         backgroundRepeat: "no-repeat",

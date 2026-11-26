@@ -2644,11 +2644,28 @@ a:hover > .round-arrow, .member-row:hover .round-arrow, .directory-row:hover .ro
 .logo-slot {
   padding: 2px;
   border-color: rgba(197, 155, 85, .42);
-  border-radius: 14px;
+  border-radius: 50%;
   background: #fff;
+  overflow: hidden;
   box-shadow: 0 8px 24px rgba(6, 51, 59, .11), 0 0 0 3px rgba(197, 155, 85, .055);
 }
-.site-footer .logo-slot { border-radius: 12px; }
+.site-footer .logo-slot { border-radius: 50%; }
+
+@media (min-width: 881px) {
+  .header-inner {
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    padding-block: 10px;
+  }
+  .site-brand { order: 1; }
+  .header-actions { order: 2; }
+  .main-nav {
+    order: 3;
+    flex: 1 0 100%;
+    width: 100%;
+  }
+  .main-nav a { font-size: 12px; }
+}
 
 .home-hero-v2 {
   min-height: 790px;
